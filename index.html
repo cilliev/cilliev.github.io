@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Texas 2027 Countdown</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #002868 0%, #bf0a30 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
+    p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem; }
+    .timer { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .box {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 1.5rem;
+      border-radius: 12px;
+      min-width: 90px;
+      backdrop-filter: blur(6px);
+    }
+    .num { font-size: 2.8rem; font-weight: bold; display: block; }
+    .label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; }
+  </style>
+</head>
+<body>
+  <h1>🤠 Texas 2027</h1>
+  <p>Departing 22 December 2027</p>
+  <div class="timer">
+    <div class="box"><span class="num" id="days">0</span><span class="label">Days</span></div>
+    <div class="box"><span class="num" id="hours">0</span><span class="label">Hours</span></div>
+    <div class="box"><span class="num" id="mins">0</span><span class="label">Minutes</span></div>
+    <div class="box"><span class="num" id="secs">0</span><span class="label">Seconds</span></div>
+  </div>
+
+  <script>
+    // Target: 22 Dec 2027 at 00:00 SAST (UTC+2)
+    const target = new Date("2027-12-22T00:00:00+02:00").getTime();
+
+    function update() {
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.querySelector(".timer").innerHTML = "<h2>It's time for Texas!</h2>";
+        return;
+      }
+
+      document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("mins").innerText = Math.floor((diff / 1000 / 60) % 60);
+      document.getElementById("secs").innerText = Math.floor((diff / 1000) % 60);
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
